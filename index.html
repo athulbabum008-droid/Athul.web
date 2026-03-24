@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Athul Juice World</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 60px;
+    }
+
+    nav a {
+      margin:0 15px;
+      text-decoration:none;
+      color:#ccc;
+      transition:0.3s;
+    }
+
+    nav a:hover { color:#22c55e; }
+
+    button {
+      padding:10px 20px;
+      border:none;
+      border-radius:20px;
+      background:linear-gradient(45deg,#22c55e,#4ade80);
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover { transform:scale(1.1); }
+
+    .content {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:80px;
+    }
+
+    .text {
+      max-width:500px;
+      animation:fadeIn 1.5s ease-in-out;
+    }
+
+    .text h1 {
+      font-size:60px;
+      background:linear-gradient(45deg,#22c55e,#4ade80);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .text p { margin-top:20px; color:#aaa; }
+
+    .wheel img {
+      width:300px;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-20px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(30px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    .thumbnails {
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      margin:40px;
+    }
+
+    .thumbnails img {
+      width:90px;
+      cursor:pointer;
+      border-radius:15px;
+      transition:0.3s;
+    }
+
+    .thumbnails img:hover { transform:scale(1.2); }
+
+    .activePhoto {
+      border:3px solid #22c55e;
+    }
+
+    footer {
+      text-align:center;
+      padding:30px;
+      color:#666;
+    }
+
+    .social a {
+      margin:0 10px;
+      color:#22c55e;
+      text-decoration:none;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Athul Juice</h2>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Flavors</a>
+    <a href="#">About</a>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <button>Order Now</button>
+  </nav>
+</header>
+
+<div class="content">
+  <div class="text">
+    <h1 id="title">Plum Juice</h1>
+    <p id="description">
+      Hi, I'm Athul Babu. Welcome to my futuristic juice brand where taste meets health.
+      Every drink is crafted to give energy, freshness, and a premium experience.
+    </p>
+  </div>
+
+  <div class="wheel">
+    <img id="mainImage" src="images/plum.png">
+  </div>
+</div>
+
+<div class="thumbnails">
+  <img src="images/plum.png" class="activePhoto" onclick="changeJuice(this,'Plum Juice','Rich and sweet premium plum juice')">
+  <img src="images/orange.png" onclick="changeJuice(this,'Orange Juice','Fresh citrus blast full of vitamin C')">
+  <img src="images/apple.png" onclick="changeJuice(this,'Apple Juice','Classic smooth apple freshness')">
+  <img src="images/strawberry.png" onclick="changeJuice(this,'Strawberry Juice','Sweet berry explosion')">
+</div>
+
+<footer>
+  <p>© 2026 Athul Juice | Built by Athul Babu</p>
+  <div class="social">
+    <a href="#">Instagram</a>
+    <a href="#">GitHub</a>
+  </div>
+</footer>
+
+<script>
+function changeJuice(element, title, desc) {
+  document.getElementById('title').innerText = title;
+  document.getElementById('description').innerText = desc;
+  document.getElementById('mainImage').src = element.src;
+
+  document.querySelectorAll('.thumbnails img').forEach(img => img.classList.remove('activePhoto'));
+  element.classList.add('activePhoto');
+}
+</script>
+
+</body>
+</html>
